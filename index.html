@@ -28,7 +28,6 @@ h1,h2,h3{margin:0}
 button,input,select,textarea{font-family:inherit}
 a{color:var(--green)}
 
-/* HEADER — original (patla nahin kiya) */
 .appbar{position:sticky; top:0; z-index:40; background:rgba(6,51,27,.97); border-bottom:2px solid var(--gold); padding-top:env(safe-area-inset-top)}
 .appbar-inner{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px}
 .appbar .brand{display:flex; align-items:center; gap:9px; color:#fff; font-weight:700; font-size:15px}
@@ -42,14 +41,28 @@ a{color:var(--green)}
 .screen.on{display:block}
 .wrap{max-width:720px; margin:0 auto; padding:16px 14px}
 
-/* HERO — thoda kam chauda (inset card) */
-.hero{position:relative; overflow:hidden; color:#fff; text-align:center; padding:28px 16px 24px; border-radius:22px; margin:10px 12px 0; background:linear-gradient(135deg,#042614,#0A4D2A 55%,#0F6B3A); box-shadow:0 10px 26px rgba(6,51,27,.25)}
+/* HERO — mobile par compact, desktop par bada */
+.hero{position:relative; overflow:hidden; color:#fff; text-align:center; padding:28px 16px 24px; border-radius:22px; margin:10px 12px 0; background:linear-gradient(135deg,#042614,#0A4D2A 55%,#0F6B3A); box-shadow:0 10px 26px rgba(6,51,27,.25); background-size:cover; background-position:center}
 .hero .logo-c{width:68px; height:68px; margin:0 auto 12px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#F9E498,#C9A227 70%,#7A5E0B); border:3px solid #F9E498; display:grid; place-items:center; color:#042614}
 .hero .logo-c svg{width:36px; height:36px}
 .hero h1{font-family:'Playfair Display',serif; font-size:26px; color:#fff}
 .hero .sub{color:var(--gold-light); font-style:italic; font-size:14px; margin-top:4px}
 .hero .tags{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px}
 .tag{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); padding:5px 13px; border-radius:999px; font-size:12px}
+
+@media(max-width:640px){
+  .hero{padding:18px 12px 16px; margin:8px 10px 0; border-radius:18px}
+  .hero.has-img{max-height:250px}
+  .hero .logo-c{width:50px; height:50px; margin-bottom:8px}
+  .hero .logo-c svg{width:26px; height:26px}
+  .hero h1{font-size:19px}
+  .hero .sub{font-size:12px; margin-top:3px}
+  .hero .tags{margin-top:10px; gap:6px}
+  .tag{font-size:10.5px; padding:4px 10px}
+}
+@media(min-width:900px){
+  .hero.has-img{padding:38px 20px 34px}
+}
 
 .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:var(--shadow); margin-bottom:14px}
 .sec-head{text-align:center; margin:8px 0 16px}
@@ -105,7 +118,6 @@ input:focus,select:focus,textarea:focus{outline:none; border-color:var(--green)}
 .plan-opt .per{font-size:11px; color:var(--muted)}
 .plan-opt:has(input:checked){border-color:var(--green); background:var(--ok)}
 
-/* VERIFY RESULT */
 .verify-card-result{text-align:center; padding:16px; border-radius:16px; margin-top:12px}
 .genuine{border:2px solid #1E8E4E; background:#E9F9EF; color:#0A4D2A}
 .fake{border:2px solid var(--danger); background:#FDECEA; color:var(--danger)}
@@ -119,7 +131,6 @@ input:focus,select:focus,textarea:focus{outline:none; border-color:var(--green)}
 .vbottom{margin-top:13px; padding-top:10px}
 .vbadge{display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#0F6B3A,#0A4D2A); color:#fff; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; letter-spacing:.3px; box-shadow:0 6px 14px rgba(10,77,42,.25)}
 
-/* SCANNER UI */
 .scan-wrap{display:flex; flex-direction:column; align-items:center}
 .scan-frame{position:relative; width:min(86vw, 330px); aspect-ratio:3/4; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 10px 24px rgba(4,24,13,.25); border:2px solid rgba(243,215,122,.55)}
 .scan-frame video{width:100%; height:100%; object-fit:cover; display:block; margin:0; max-width:none; border-radius:0; background:#000}
@@ -135,18 +146,12 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
 .notice b{font-size:14px}
 .notice small{color:var(--muted)}
 .notice p{margin:4px 0 0; font-size:13px; color:var(--muted)}
-.gal{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
-@media(min-width:560px){.gal{grid-template-columns:repeat(3,1fr)}}
-.gal figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden}
-.gal img{width:100%; height:110px; object-fit:cover; display:block}
-.gal figcaption{padding:6px 10px; font-size:12px; color:var(--muted)}
 
 .tabbar{position:fixed; left:10px; right:10px; bottom:max(10px, env(safe-area-inset-bottom)); z-index:60; display:grid; grid-template-columns:repeat(5,1fr); background:linear-gradient(135deg,#06331b,#0A4D2A); border-radius:22px; box-shadow:0 12px 30px rgba(4,24,13,.38); padding:6px 4px; border:1px solid rgba(243,215,122,.3)}
 .tb{border:0; background:none; color:#BFD8C8; font-size:10px; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:7px 2px; border-radius:16px; cursor:pointer}
 .tb svg{width:21px; height:21px}
 .tb.on{color:#F9E498; background:rgba(255,255,255,.1)}
 
-/* DESKTOP SIDEBAR */
 .side-back{position:fixed; inset:0; background:rgba(4,24,13,.55); z-index:205; display:none}
 .side-back.on{display:block}
 .sidebar{position:fixed; top:0; right:0; bottom:0; width:min(78vw, 270px); background:linear-gradient(160deg,#06331b,#0A4D2A); z-index:210; transform:translateX(106%); transition:transform .28s cubic-bezier(.2,.9,.3,1); display:flex; flex-direction:column; padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)); box-shadow:-14px 0 34px rgba(0,0,0,.35)}
@@ -168,9 +173,10 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
 .toast{position:fixed; bottom:86px; left:50%; transform:translateX(-50%); background:#06331b; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:600; z-index:400; display:none; max-width:92%}
 .toast.on{display:block}
 .toast.err{background:var(--danger)}
+
 .post{background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:14px}
 .post-head{display:flex; align-items:center; gap:10px; padding:12px 14px}
-.pav{width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; border:2px solid #e4bf4e; background:linear-gradient(145deg,#e4bf4e,var(--gold))}
+.pav{width:42px; height:42px; border-radius:50%; object-fit:cover; flex:none; border:2.5px solid var(--gold); background:linear-gradient(145deg,#e4bf4e,var(--gold))}
 .pname{font-weight:800; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:5px}
 .pdate{font-size:11.5px; color:var(--muted)}
 .verified-ic{width:16px; height:16px; flex:none}
@@ -180,6 +186,7 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
 .post-body p{margin:6px 0 0; font-size:13.5px; color:var(--muted); white-space:pre-line}
 .post-foot{display:flex; justify-content:flex-end; padding:10px 14px 12px}
 .share-btn{background:var(--ok); color:var(--deep); border:0; border-radius:999px; padding:8px 16px; font-weight:700; font-size:13px; cursor:pointer}
+
 .succ-ov{position:fixed; inset:0; background:rgba(4,24,13,.7); z-index:500; display:none; align-items:center; justify-content:center; padding:16px}
 .succ-ov.on{display:flex}
 .succ-box{background:#fff; border-radius:24px; padding:26px 22px; width:100%; max-width:380px; text-align:center; border-top:5px solid var(--gold); animation:popIn .45s cubic-bezier(.2,1.3,.4,1) both}
@@ -190,13 +197,11 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
 .succ-box p{font-size:14px; color:var(--ink); line-height:1.6; margin:0 0 16px}
 .share-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px}
 .share-grid a{display:block; padding:12px; border-radius:12px; background:var(--ok); color:var(--deep); font-weight:700; text-decoration:none; font-size:13px}
-.hero{background-size:cover; background-position:center}
-.hero.has-img{background-color:#0A4D2A}
+
 .contact-row{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line); font-size:14px}
 .contact-row:last-child{border-bottom:0}
 .contact-row b{min-width:78px; color:var(--deep)}
 
-/* Premium WhatsApp card */
 .wa-card{text-align:center; padding:22px 18px}
 .wa-icon{width:66px; height:66px; margin:0 auto 10px; border-radius:50%; background:linear-gradient(135deg,#25D366,#128C7E); display:grid; place-items:center; box-shadow:0 8px 20px rgba(18,140,126,.35); border:3px solid #E9F9EF}
 .wa-icon svg{width:36px; height:36px}
@@ -208,21 +213,14 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
 .succ-wa{display:block; margin-top:4px; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; font-weight:700; text-decoration:none; padding:12px; border-radius:13px; font-size:14px; box-shadow:0 6px 16px rgba(18,140,126,.28)}
 .wa-mini{margin-top:12px}
 
-.appno{font-size:20px; font-weight:800; color:var(--deep); background:var(--ok); border-radius:12px; padding:10px; margin:8px 0; word-break:break-all}
-
-/* Zoom lightbox */
 .zoom-ov{position:fixed; inset:0; background:rgba(0,0,0,.94); z-index:600; display:none; flex-direction:column; align-items:center; justify-content:center; padding:14px}
 .zoom-ov.on{display:flex}
-.zoom-stage{flex:1; display:flex; align-items:center; justify-content:center; width:100%; overflow:hidden}
-#zoomImg{max-width:94vw; max-height:74vh; object-fit:contain; border-radius:10px; background:#111; transition:transform .25s ease}
+.zoom-stage{flex:1; display:flex; align-items:center; justify-content:center; width:100%; overflow:hidden; touch-action:none}
+#zoomImg{max-width:94vw; max-height:74vh; object-fit:contain; border-radius:10px; background:#111; transition:transform .2s ease; transform-origin:center center}
 .zoom-close{position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; font-size:17px; font-weight:800; cursor:pointer; z-index:2}
-.zoom-bar{display:flex; gap:10px; margin-top:10px}
-@media(min-width:768px){
-  #zoomImg{max-width:86vw; max-height:80vh; cursor:zoom-in}
-  #zoomImg.zoomed{transform:scale(1.75); cursor:zoom-out}
-}
+.zoom-bar{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; justify-content:center}
+.zoom-bar .btn{min-width:52px}
 
-/* Desktop: bottom nav hidden, three-dot sidebar shown */
 @media(min-width:900px){
   .tabbar{display:none}
   .nav-toggle{display:inline-flex}
@@ -386,8 +384,9 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
       <div style="display:flex; gap:8px; margin-bottom:4px">
         <button class="btn" id="vBtn" type="button" style="flex:1">Verify ID</button>
         <button class="btn ghost" id="vScan" type="button" style="flex:1">Scan QR</button>
-        <label class="btn ghost" style="flex:1;cursor:pointer">Upload ID Card<input type="file" id="vUpload" accept="image/*" hidden></label>
+        <button class="btn ghost" id="vUploadBtn" type="button" style="flex:1">Upload ID Card</button>
       </div>
+      <input type="file" id="vUpload" accept="image/*" style="display:none">
 
       <div id="scanBox" class="hidden" style="margin-top:12px">
         <div class="scan-wrap">
@@ -490,7 +489,6 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
   </button>
 </nav>
 
-<!-- DESKTOP SIDEBAR -->
 <div class="side-back" id="sideBack"></div>
 <aside class="sidebar" id="sidebar" aria-label="Navigation">
   <div class="side-head">
@@ -544,11 +542,12 @@ video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10
   </div>
 </div>
 
-<!-- ZOOM LIGHTBOX -->
 <div class="zoom-ov" id="zoomOv">
   <button class="zoom-close" id="zoomClose" type="button" aria-label="Close">✕</button>
   <div class="zoom-stage" id="zoomStage"><img id="zoomImg" alt=""></div>
   <div class="zoom-bar">
+    <button class="btn sm ghost" id="zoomOut" type="button">− Zoom</button>
+    <button class="btn sm ghost" id="zoomIn" type="button">+ Zoom</button>
     <button class="btn sm ghost" id="zoomShare" type="button">Share</button>
     <button class="btn sm ghost" id="zoomClose2" type="button">Close</button>
   </div>
@@ -574,24 +573,14 @@ function toast(t, err) {
 }
 
 /* ============================================================
-   FAST API LAYER — fetch + mem-cache + LS-cache + inflight-dedupe
+   FAST API LAYER
    ============================================================ */
-const __mem = new Map();       // { key: {data, ts} }
-const __inflight = new Map();  // { sig: Promise }
-
-const CACHE_TTL = {
-  site: 120000,       // 2 min fresh
-  settings: 120000,
-  me: 30000,
-  dashboard: 20000,
-  community: 20000,
-  users: 15000,
-  default: 0
-};
-const HARD_LS_TTL = 24 * 60 * 60 * 1000; // 24h hard expiry for stale LS cache
+const __mem = new Map();
+const __inflight = new Map();
+const CACHE_TTL = { site:120000, settings:120000, me:30000, dashboard:20000, community:20000, users:15000, default:0 };
+const HARD_LS_TTL = 24 * 60 * 60 * 1000;
 
 function __ttl(key){ return CACHE_TTL[key] !== undefined ? CACHE_TTL[key] : CACHE_TTL.default; }
-
 function __lsGetStale(key){
   try{
     const raw = localStorage.getItem('ukt_c_' + key);
@@ -619,17 +608,14 @@ async function __fetchApi(action, payload, opts){
   const force = !!opts.force;
   const timeout = opts.timeout || 20000;
 
-  // 1) memory cache (fresh)
   if(cacheKey && !force){
     const m = __memGet(cacheKey);
     if(m !== null) return m;
   }
 
-  // 2) in-flight dedupe
   const sig = action + '|' + JSON.stringify(payload);
   if(__inflight.has(sig)) return __inflight.get(sig);
 
-  // 3) fetch
   const p = (async () => {
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
     const timer = setTimeout(() => { if(ctrl) ctrl.abort(); }, timeout);
@@ -667,10 +653,8 @@ async function __fetchApi(action, payload, opts){
   return p;
 }
 
-// Public helper
 function api(action, payload){ return __fetchApi(action, payload, {}); }
 function apiCached(action, payload, cacheKey){
-  // If memory has fresh → instant return
   if(cacheKey){
     const m = __memGet(cacheKey);
     if(m !== null) return Promise.resolve(m);
@@ -678,7 +662,7 @@ function apiCached(action, payload, cacheKey){
   return __fetchApi(action, payload, { cacheKey: cacheKey });
 }
 
-/* ---------- Sidebar (desktop) ---------- */
+/* ---------- Sidebar ---------- */
 function openSidebar(){ $('sidebar').classList.add('on'); $('sideBack').classList.add('on'); }
 function closeSidebar(){ $('sidebar').classList.remove('on'); $('sideBack').classList.remove('on'); }
 $('navToggle').addEventListener('click', openSidebar);
@@ -721,18 +705,15 @@ function applySiteData(d) {
 
   SITE_WA = s.WhatsAppGroup || WA_DEFAULT;
   if (s.HeaderBg) {
-    $('heroBox').style.backgroundImage = `linear-gradient(135deg, rgba(4,38,20,.55), rgba(10,77,42,.45)), url('${s.HeaderBg}')`;
+    $('heroBox').style.backgroundImage = `linear-gradient(135deg, rgba(4,38,20,.6), rgba(10,77,42,.5)), url('${s.HeaderBg}')`;
     $('heroBox').classList.add('has-img');
   }
   renderContact(s);
 }
 
 async function loadSite() {
-  // 1) Show cached instantly (stale-while-revalidate)
   const stale = __lsGetStale('site');
   if (stale) applySiteData(stale);
-
-  // 2) Fetch fresh (or from mem-cache if fresh within TTL)
   try {
     const fresh = await apiCached('site', {}, 'site');
     applySiteData(fresh);
@@ -979,10 +960,6 @@ $('vBtn').addEventListener('click', () => verifyNow(''));
 
 /* ============================================================
    QR SCANNER
-   - Click => turant camera permission popup (direct getUserMedia)
-   - Rear camera (facingMode environment) prefer
-   - Khulte hi auto-detect; koi photo click nahin
-   - Native BarcodeDetector + jsQR fallback
    ============================================================ */
 let stream = null, scanning = false, scanTimer = null, nativeDetector = null;
 const qrCanvas = document.createElement('canvas');
@@ -1065,19 +1042,33 @@ function stopScan() {
 }
 $('scanStop').addEventListener('click', stopScan);
 
-function decodeImageSource(src, maxW) {
+function decodeImageSource(src, maxW, rotation) {
   try {
     const sw = src.videoWidth || src.naturalWidth || src.width || 0;
     const sh = src.videoHeight || src.naturalHeight || src.height || 0;
     if (!sw || !sh || !window.jsQR) return null;
     const sc = Math.min(1, maxW / sw);
-    const w = Math.max(1, Math.round(sw * sc));
-    const h = Math.max(1, Math.round(sh * sc));
-    qrCanvas.width = w; qrCanvas.height = h;
+    let w = Math.max(1, Math.round(sw * sc));
+    let h = Math.max(1, Math.round(sh * sc));
+
+    const rot = rotation || 0;
+    if (rot === 90 || rot === 270) {
+      qrCanvas.width = h;
+      qrCanvas.height = w;
+    } else {
+      qrCanvas.width = w;
+      qrCanvas.height = h;
+    }
+
     const g = qrCanvas.getContext('2d', { willReadFrequently: true });
-    g.drawImage(src, 0, 0, w, h);
-    const img = g.getImageData(0, 0, w, h);
-    const q = window.jsQR(img.data, w, h, { inversionAttempts: 'attemptBoth' });
+    g.save();
+    g.translate(qrCanvas.width / 2, qrCanvas.height / 2);
+    g.rotate(rot * Math.PI / 180);
+    g.drawImage(src, -w / 2, -h / 2, w, h);
+    g.restore();
+
+    const img = g.getImageData(0, 0, qrCanvas.width, qrCanvas.height);
+    const q = window.jsQR(img.data, qrCanvas.width, qrCanvas.height, { inversionAttempts: 'attemptBoth' });
     return q && q.data ? q.data : null;
   } catch (e) { return null; }
 }
@@ -1198,70 +1189,90 @@ $('vScan').addEventListener('click', async () => {
   loop();
 });
 
-/* Upload se QR decode — native detector pehle, phir jsQR multi-scale */
-function loadImageEl(url) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Photo nahin khuli'));
-    img.src = url;
-  });
-}
+/* ============================================================
+   UPLOAD QR — FIXED
+   ============================================================ */
+$('vUploadBtn').addEventListener('click', () => $('vUpload').click());
 
 async function handleImageFile(f) {
   $('vRes').innerHTML = '<div class="msg warn">QR dhoondha ja raha hai...<\/div>';
+
+  if (!f.type || f.type.indexOf('image/') !== 0) {
+    $('vRes').innerHTML = `<div class="msg err">Yeh image file nahin hai.${closeBtnHtml}<\/div>`;
+    return;
+  }
+
   let data = null;
   try {
+    // Step 1: Read file as Data URL
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('File read failed'));
+      reader.readAsDataURL(f);
+    });
+
+    // Step 2: Init scanner
     try { await ensureScanner(); } catch (e) {}
 
+    // Step 3: Native BarcodeDetector — File se
     if (nativeDetector) {
       try {
         const codes = await nativeDetector.detect(f);
-        if (codes && codes.length) {
-          for (const c of codes) {
-            if (c && c.rawValue) { data = c.rawValue; break; }
-          }
-        }
-      } catch (e) {}
-      if (!data && 'createImageBitmap' in window) {
-        try {
-          const bmp = await createImageBitmap(f);
-          const codes = await nativeDetector.detect(bmp);
-          if (codes && codes.length && codes[0].rawValue) data = codes[0].rawValue;
-        } catch (e) {}
-      }
+        if (codes && codes.length && codes[0].rawValue) data = codes[0].rawValue;
+      } catch (e) { /* ignore */ }
     }
 
+    // Step 4: Native — ImageBitmap se
+    if (!data && nativeDetector && 'createImageBitmap' in window) {
+      try {
+        const bmp = await createImageBitmap(f);
+        const codes = await nativeDetector.detect(bmp);
+        if (codes && codes.length && codes[0].rawValue) data = codes[0].rawValue;
+        if (bmp.close) bmp.close();
+      } catch (e) { /* ignore */ }
+    }
+
+    // Step 5: jsQR fallback — multiple scales + rotations
     if (!data) {
       await ensureJsQR();
-      const url = URL.createObjectURL(f);
-      try {
-        const img = await loadImageEl(url);
-        const scales = [1600, 1200, 2000, 900, 700, 2400, 520];
-        for (const s of scales) {
-          data = decodeImageSource(img, s);
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = () => reject(new Error('Image load failed'));
+        i.src = dataUrl;
+      });
+
+      const scales = [1800, 1400, 1000, 2200, 800, 600, 2600, 400];
+      for (const s of scales) {
+        data = decodeImageSource(img, s);
+        if (data) break;
+      }
+      if (!data) {
+        for (const rot of [90, 180, 270]) {
+          for (const s of [1400, 1000, 800, 600]) {
+            data = decodeImageSource(img, s, rot);
+            if (data) break;
+          }
           if (data) break;
         }
-      } finally {
-        URL.revokeObjectURL(url);
       }
     }
 
     if (data) { onQrDecoded(data); return; }
-
-    $('vRes').innerHTML = `<div class="msg err">QR nahin mila. ID card ki saaf photo bhejein ya Membership ID type karke Verify ID dabayein.${closeBtnHtml}<\/div>`;
+    $('vRes').innerHTML = `<div class="msg err">QR code nahin mila. ID card ki saaf photo lein ya Membership ID type karke Verify ID dabayein.${closeBtnHtml}<\/div>`;
   } catch (e) {
-    $('vRes').innerHTML = `<div class="msg err">${esc(e.message)}${closeBtnHtml}<\/div>`;
+    $('vRes').innerHTML = `<div class="msg err">Error: ${esc(e.message || 'Unknown')}${closeBtnHtml}<\/div>`;
   }
 }
 
-$('vUpload').addEventListener('change', e => {
-  const f = e.target.files[0];
+$('vUpload').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) await handleImageFile(f);
   e.target.value = '';
-  if (f) handleImageFile(f);
 });
 
-/* ---------- ID Card (idcard_template iframe) ---------- */
+/* ---------- ID Card ---------- */
 let frameReady = null, lastCard = null, pendingAction = 'download';
 
 window.addEventListener('message', e => {
@@ -1333,7 +1344,14 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
 
 /* ---------- Gallery posts ---------- */
 function postAvatar(g) {
-  return g.postedByPhoto || g.postedByPic || g.avatar || g.authorPhoto || g.profilePic || g.photo || DEFAULT_AVATAR;
+  const candidates = [
+    g.postedByPhoto, g.postedByPic, g.avatar, g.authorPhoto,
+    g.profilePic, g.posterPhoto, g.posterPic, g.photo, g.dp
+  ];
+  for (const c of candidates) {
+    if (c && String(c).length > 4) return c;
+  }
+  return DEFAULT_AVATAR;
 }
 
 function renderGalleryPosts(list) {
@@ -1342,14 +1360,14 @@ function renderGalleryPosts(list) {
   box.innerHTML = list.map(g => `
     <article class="post">
       <div class="post-head">
-        <img class="pav" src="${esc(postAvatar(g))}" alt="" loading="lazy">
+        <img class="pav" src="${esc(postAvatar(g))}" alt="" loading="lazy" onerror="this.src='${DEFAULT_AVATAR}'">
         <div>
           <div class="pname">${esc(g.postedBy || 'Ummid Trust')} <svg class="verified-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1D9BF0"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><\/svg><\/div>
           <div class="pdate">${esc(g.date)}<\/div>
         <\/div>
       <\/div>
       <img class="post-img" loading="lazy" src="${esc(g.url)}" alt="" data-title="${esc(g.title)}" data-text="${esc(g.description || '')}" data-url="${esc(g.url)}">
-      <div class="post-body"><b>${esc(g.title)}<\/b>${g.description ? `<p>${esc(g.description)}<\/p>` : ''}<\/div>
+      <div class="post-body"><b>${esc(g.title)}<\/b>${g.description ? `<p>${esc(g.description)}</p>` : ''}<\/div>
       <div class="post-foot"><button class="share-btn" type="button" data-title="${esc(g.title)}" data-text="${esc(g.description || '')}" data-url="${esc(g.url)}">Share<\/button><\/div>
     <\/article>`).join('');
   box.querySelectorAll('.share-btn').forEach(b => b.addEventListener('click', () =>
@@ -1383,39 +1401,76 @@ function openShareSheet(msg, url) {
   $('shareClose').addEventListener('click', () => ov.classList.remove('on'));
 }
 
-/* ---------- Gallery zoom lightbox ---------- */
+/* ---------- Zoom lightbox ---------- */
 let zoomData = null;
+let zoomLevel = 1;
+const ZOOM_MIN = 0.5, ZOOM_MAX = 4;
+
+function applyZoom() {
+  $('zoomImg').style.transform = 'scale(' + zoomLevel + ')';
+}
+
 function openZoom(g) {
   zoomData = g;
+  zoomLevel = 1;
   const img = $('zoomImg');
   img.src = g.url;
-  img.classList.remove('zoomed');
+  applyZoom();
   $('zoomOv').classList.add('on');
 }
 function closeZoom() {
   $('zoomOv').classList.remove('on');
-  $('zoomImg').classList.remove('zoomed');
   $('zoomImg').removeAttribute('src');
+  $('zoomImg').style.transform = '';
   zoomData = null;
+  zoomLevel = 1;
 }
 $('zoomClose').addEventListener('click', closeZoom);
 $('zoomClose2').addEventListener('click', closeZoom);
 $('zoomOv').addEventListener('click', e => {
   if (e.target === $('zoomOv') || e.target === $('zoomStage')) closeZoom();
 });
-$('zoomImg').addEventListener('click', e => {
-  e.stopPropagation();
-  if (window.matchMedia('(min-width: 768px)').matches) {
-    $('zoomImg').classList.toggle('zoomed');
-  } else {
-    closeZoom();
-  }
+$('zoomIn').addEventListener('click', () => {
+  zoomLevel = Math.min(ZOOM_MAX, zoomLevel + 0.5);
+  applyZoom();
+});
+$('zoomOut').addEventListener('click', () => {
+  zoomLevel = Math.max(ZOOM_MIN, zoomLevel - 0.5);
+  applyZoom();
 });
 $('zoomShare').addEventListener('click', () => {
   if (zoomData) shareItem(zoomData.title, zoomData.url, zoomData.description || '');
 });
+$('zoomImg').addEventListener('click', e => {
+  e.stopPropagation();
+  zoomLevel = zoomLevel === 1 ? 2 : 1;
+  applyZoom();
+});
 
-/* ---------- Contact page ---------- */
+// Pinch-to-zoom
+let pinchStart = null;
+function touchDist(t) {
+  const dx = t[0].clientX - t[1].clientX;
+  const dy = t[0].clientY - t[1].clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+$('zoomStage').addEventListener('touchstart', e => {
+  if (e.touches.length === 2) {
+    pinchStart = { dist: touchDist(e.touches), zoom: zoomLevel };
+  }
+}, { passive: true });
+$('zoomStage').addEventListener('touchmove', e => {
+  if (e.touches.length === 2 && pinchStart) {
+    const d = touchDist(e.touches);
+    const ratio = d / pinchStart.dist;
+    zoomLevel = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, pinchStart.zoom * ratio));
+    applyZoom();
+    e.preventDefault();
+  }
+}, { passive: false });
+$('zoomStage').addEventListener('touchend', () => { pinchStart = null; }, { passive: true });
+
+/* ---------- Contact ---------- */
 function renderContact(s) {
   $('cOrg').textContent = s.OrgNameEn || 'Ummid Trust';
   $('cAbout').textContent = s.AboutUs || 'Ummid Trust (Umeed Khidmat Islamic Welfare Trust) is dedicated to Islamic education, social welfare, helping poor and needy families, and community brotherhood.';
