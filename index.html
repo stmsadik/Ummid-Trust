@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06331b">
+<title>Ummid Trust | Umeed Khidmat Islamic Welfare Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+:root{
+  --deep:#0A4D2A; --green:#0F6B3A; --gold:#C9A227; --gold-light:#F3D77A;
+  --bg:#EEF6F1; --card:#FFF; --ink:#12261C; --muted:#5E7166; --line:#DCEAE1;
+  --danger:#B3261E; --ok:#E5F5EA; --warn:#FFF3D6;
+  --font:'Plus Jakarta Sans', system-ui, sans-serif;
+  --shadow:0 8px 24px rgba(6,51,27,.08);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); font-size:15px; line-height:1.5; padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0}
+.hidden{display:none!important}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--green)}
+
+/* HEADER — original (patla nahin kiya) */
+.appbar{position:sticky; top:0; z-index:40; background:rgba(6,51,27,.97); border-bottom:2px solid var(--gold); padding-top:env(safe-area-inset-top)}
+.appbar-inner{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px}
+.appbar .brand{display:flex; align-items:center; gap:9px; color:#fff; font-weight:700; font-size:15px}
+.appbar .mark{width:34px; height:34px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#F9E498,#C9A227 70%,#7A5E0B); border:1.5px solid #F9E498; color:#042614; display:grid; place-items:center; font-family:'Playfair Display',serif; font-size:16px}
+.appbar .admin-link{color:var(--gold-light); text-decoration:none; font-size:12.5px; font-weight:700; border:1.5px solid rgba(243,215,122,.5); padding:6px 13px; border-radius:999px}
+.appbar-right{display:flex; align-items:center; gap:8px}
+.nav-toggle{display:none; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; border:1.5px solid rgba(243,215,122,.5); background:none; color:var(--gold-light); cursor:pointer; padding:0}
+.nav-toggle svg{width:18px; height:18px}
+
+.screen{display:none}
+.screen.on{display:block}
+.wrap{max-width:720px; margin:0 auto; padding:16px 14px}
+
+/* HERO — thoda kam chauda (inset card) */
+.hero{position:relative; overflow:hidden; color:#fff; text-align:center; padding:28px 16px 24px; border-radius:22px; margin:10px 12px 0; background:linear-gradient(135deg,#042614,#0A4D2A 55%,#0F6B3A); box-shadow:0 10px 26px rgba(6,51,27,.25)}
+.hero .logo-c{width:68px; height:68px; margin:0 auto 12px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#F9E498,#C9A227 70%,#7A5E0B); border:3px solid #F9E498; display:grid; place-items:center; color:#042614}
+.hero .logo-c svg{width:36px; height:36px}
+.hero h1{font-family:'Playfair Display',serif; font-size:26px; color:#fff}
+.hero .sub{color:var(--gold-light); font-style:italic; font-size:14px; margin-top:4px}
+.hero .tags{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px}
+.tag{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); padding:5px 13px; border-radius:999px; font-size:12px}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:var(--shadow); margin-bottom:14px}
+.sec-head{text-align:center; margin:8px 0 16px}
+.sec-head h2{font-family:'Playfair Display',serif; color:var(--deep); font-size:21px}
+.sec-head p{color:var(--muted); font-size:13px; margin:4px 0 0}
+.sub-head{font-size:14px; font-weight:800; color:var(--deep); margin:0 0 10px}
+
+.qa-grid{display:grid; gap:10px; grid-template-columns:1fr}
+.qa-btn{display:flex; align-items:center; gap:13px; width:100%; background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; cursor:pointer; text-align:left; box-shadow:var(--shadow)}
+.qa-ic{width:44px; height:44px; flex:none; border-radius:13px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,var(--green),var(--deep))}
+.qa-ic svg{width:22px; height:22px}
+.qa-ic.gold{background:linear-gradient(135deg,#e2c15a,var(--gold)); color:var(--deep)}
+.qa-ic.blue{background:linear-gradient(135deg,#2f6fb8,#1D4F8C)}
+.qa-txt b{display:block; font-size:14.5px; color:var(--deep)}
+.qa-txt span{font-size:12px; color:var(--muted)}
+.qa-arrow{margin-left:auto; color:var(--muted); font-size:20px; font-weight:700}
+
+.field{display:flex; flex-direction:column; gap:5px; margin-bottom:12px}
+label{font-size:12.5px; font-weight:700; color:var(--muted)}
+label b{color:var(--danger)}
+input,select,textarea{width:100%; padding:12px 13px; border:1.5px solid var(--line); border-radius:12px; font-size:14px; background:#FAFDFB; min-height:46px}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--green)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.hint{font-size:12px; color:var(--muted)}
+.radio-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.opt{display:flex; align-items:center; gap:9px; padding:12px 13px; border:1.5px solid var(--line); border-radius:12px; cursor:pointer; font-weight:600; font-size:14px; background:#FAFDFB}
+.opt input{width:auto; min-height:0}
+.chk{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; font-weight:500; margin-bottom:10px}
+.chk input{width:auto; min-height:0; margin-top:4px}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:13px; border:0; font-weight:700; font-size:14px; background:linear-gradient(135deg,var(--green),var(--deep)); color:#fff; cursor:pointer; min-height:46px; box-shadow:0 6px 16px rgba(10,77,42,.2); width:100%; text-decoration:none}
+.btn:disabled{opacity:.55; cursor:not-allowed}
+.btn.ghost{background:#fff; color:var(--deep); border:1.5px solid var(--green); box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#C9A227,#8A6D10)}
+.btn.sm{padding:8px 12px; font-size:12.5px; min-height:38px; width:auto; border-radius:10px}
+
+.msg{padding:12px 14px; border-radius:12px; margin-top:10px; font-size:13.5px}
+.msg.ok{background:var(--ok); color:var(--deep); border:1px solid #9AC7AD}
+.msg.err{background:#FDECEA; color:var(--danger); border:1px solid #E7B0AC}
+.msg.warn{background:var(--warn); color:#8A6100}
+
+.otp-row{display:flex; gap:8px; margin-top:8px; align-items:center}
+.otp-row input{flex:1}
+.otp-row .btn{width:auto; flex:none}
+.photo-prev-wrap{display:flex; align-items:center; gap:12px; margin-top:8px}
+.photo-prev{width:82px; height:108px; object-fit:cover; border-radius:12px; border:3px solid var(--gold); background:#dceee3}
+
+.plan-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.plan-opt{position:relative; border:1.5px solid var(--line); border-radius:14px; padding:13px 6px; text-align:center; cursor:pointer; background:#FAFDFB}
+.plan-opt input{position:absolute; opacity:0; pointer-events:none}
+.plan-opt .amt{font-size:17px; font-weight:800; color:var(--deep)}
+.plan-opt .per{font-size:11px; color:var(--muted)}
+.plan-opt:has(input:checked){border-color:var(--green); background:var(--ok)}
+
+/* VERIFY RESULT */
+.verify-card-result{text-align:center; padding:16px; border-radius:16px; margin-top:12px}
+.genuine{border:2px solid #1E8E4E; background:#E9F9EF; color:#0A4D2A}
+.fake{border:2px solid var(--danger); background:#FDECEA; color:var(--danger)}
+.avatar{width:84px; height:100px; object-fit:cover; border-radius:14px; border:3px solid var(--gold); margin:0 auto 8px; display:block; background:#dceee3}
+.vname{font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px; margin:2px 0 2px}
+.vtick{width:19px; height:19px; flex:none}
+.vverified{font-size:12px; font-weight:800; color:#1E8E4E; margin:2px 0 10px; display:flex; align-items:center; justify-content:center; gap:4px}
+.vrow{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:6px 2px; border-bottom:1px dashed rgba(10,77,42,.16); text-align:left}
+.vrow span{color:var(--muted); font-weight:600}
+.vrow b{color:var(--ink); font-weight:700}
+.vbottom{margin-top:13px; padding-top:10px}
+.vbadge{display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#0F6B3A,#0A4D2A); color:#fff; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; letter-spacing:.3px; box-shadow:0 6px 14px rgba(10,77,42,.25)}
+
+/* SCANNER UI */
+.scan-wrap{display:flex; flex-direction:column; align-items:center}
+.scan-frame{position:relative; width:min(86vw, 330px); aspect-ratio:3/4; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 10px 24px rgba(4,24,13,.25); border:2px solid rgba(243,215,122,.55)}
+.scan-frame video{width:100%; height:100%; object-fit:cover; display:block; margin:0; max-width:none; border-radius:0; background:#000}
+.scan-line{position:absolute; left:7%; right:7%; top:7%; height:3px; border-radius:3px; background:linear-gradient(90deg, rgba(249,228,152,0), #F9E498, #C9A227, #F9E498, rgba(249,228,152,0)); box-shadow:0 0 14px 2px rgba(249,228,152,.85); animation:scanSweep 1.8s ease-in-out infinite alternate; pointer-events:none}
+@keyframes scanSweep{from{top:7%} to{top:91%}}
+.scan-label{margin-top:10px; font-size:13px; font-weight:800; color:var(--deep); display:flex; align-items:center; gap:7px}
+.scan-dot{width:8px; height:8px; border-radius:50%; background:#1E8E4E; animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:.35; transform:scale(.85)}50%{opacity:1; transform:scale(1.15)}}
+
+video{width:100%; max-width:100%; border-radius:14px; background:#000; margin:10px auto; display:block}
+
+.notice{border-left:4px solid var(--gold); padding:12px 14px; background:#fff; border-radius:0 14px 14px 0; margin-bottom:10px; box-shadow:var(--shadow)}
+.notice b{font-size:14px}
+.notice small{color:var(--muted)}
+.notice p{margin:4px 0 0; font-size:13px; color:var(--muted)}
+.gal{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+@media(min-width:560px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.gal img{width:100%; height:110px; object-fit:cover; display:block}
+.gal figcaption{padding:6px 10px; font-size:12px; color:var(--muted)}
+
+.tabbar{position:fixed; left:10px; right:10px; bottom:max(10px, env(safe-area-inset-bottom)); z-index:60; display:grid; grid-template-columns:repeat(5,1fr); background:linear-gradient(135deg,#06331b,#0A4D2A); border-radius:22px; box-shadow:0 12px 30px rgba(4,24,13,.38); padding:6px 4px; border:1px solid rgba(243,215,122,.3)}
+.tb{border:0; background:none; color:#BFD8C8; font-size:10px; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:7px 2px; border-radius:16px; cursor:pointer}
+.tb svg{width:21px; height:21px}
+.tb.on{color:#F9E498; background:rgba(255,255,255,.1)}
+
+/* DESKTOP SIDEBAR */
+.side-back{position:fixed; inset:0; background:rgba(4,24,13,.55); z-index:205; display:none}
+.side-back.on{display:block}
+.sidebar{position:fixed; top:0; right:0; bottom:0; width:min(78vw, 270px); background:linear-gradient(160deg,#06331b,#0A4D2A); z-index:210; transform:translateX(106%); transition:transform .28s cubic-bezier(.2,.9,.3,1); display:flex; flex-direction:column; padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)); box-shadow:-14px 0 34px rgba(0,0,0,.35)}
+.sidebar.on{transform:none}
+.side-head{display:flex; align-items:center; justify-content:space-between; padding:4px 6px 14px; border-bottom:1px solid rgba(243,215,122,.25); margin-bottom:10px}
+.side-head b{font-size:15.5px; font-family:'Playfair Display',serif; color:#F9E498}
+.side-close{width:32px; height:32px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:14px; font-weight:800; cursor:pointer}
+.side-item{display:flex; align-items:center; gap:12px; width:100%; border:0; background:none; color:#CFE3D6; font-size:14px; font-weight:700; padding:12px; border-radius:12px; cursor:pointer; text-align:left; text-decoration:none; margin-bottom:4px}
+.side-item svg{width:20px; height:20px; flex:none}
+.side-item.on{background:rgba(243,215,122,.16); color:#F9E498}
+.side-admin{margin-top:auto; background:rgba(255,255,255,.06); border:1px solid rgba(243,215,122,.35)}
+
+.idcard-modal{position:fixed; inset:0; background:rgba(4,24,13,.78); z-index:260; display:none; align-items:center; justify-content:center; padding:12px}
+.idcard-modal.on{display:flex}
+.idcard-box{background:#fff; border-radius:20px; padding:14px; width:100%; max-width:780px; max-height:94vh; overflow-y:auto; text-align:center}
+.card-frame-wrap{position:relative; width:100%; padding-bottom:66.67%; border-radius:14px; overflow:hidden; background:#f2f8f4}
+.card-frame-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+
+.toast{position:fixed; bottom:86px; left:50%; transform:translateX(-50%); background:#06331b; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:600; z-index:400; display:none; max-width:92%}
+.toast.on{display:block}
+.toast.err{background:var(--danger)}
+.post{background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:14px}
+.post-head{display:flex; align-items:center; gap:10px; padding:12px 14px}
+.pav{width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; border:2px solid #e4bf4e; background:linear-gradient(145deg,#e4bf4e,var(--gold))}
+.pname{font-weight:800; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:5px}
+.pdate{font-size:11.5px; color:var(--muted)}
+.verified-ic{width:16px; height:16px; flex:none}
+.post-img{width:100%; max-height:420px; object-fit:cover; display:block; background:#dceee3; cursor:zoom-in}
+.post-body{padding:12px 14px 4px}
+.post-body b{font-size:15px; color:var(--deep)}
+.post-body p{margin:6px 0 0; font-size:13.5px; color:var(--muted); white-space:pre-line}
+.post-foot{display:flex; justify-content:flex-end; padding:10px 14px 12px}
+.share-btn{background:var(--ok); color:var(--deep); border:0; border-radius:999px; padding:8px 16px; font-weight:700; font-size:13px; cursor:pointer}
+.succ-ov{position:fixed; inset:0; background:rgba(4,24,13,.7); z-index:500; display:none; align-items:center; justify-content:center; padding:16px}
+.succ-ov.on{display:flex}
+.succ-box{background:#fff; border-radius:24px; padding:26px 22px; width:100%; max-width:380px; text-align:center; border-top:5px solid var(--gold); animation:popIn .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes popIn{from{opacity:0; transform:scale(.6) translateY(20px)} to{opacity:1; transform:none}}
+.succ-tick{width:72px; height:72px; margin:0 auto 12px; border-radius:50%; background:linear-gradient(135deg,var(--green),var(--deep)); color:#fff; font-size:38px; line-height:72px; font-weight:800; animation:tickPop .6s .25s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes tickPop{from{transform:scale(0)} to{transform:scale(1)}}
+.succ-box h3{color:var(--deep); font-size:18px; margin-bottom:10px}
+.succ-box p{font-size:14px; color:var(--ink); line-height:1.6; margin:0 0 16px}
+.share-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px}
+.share-grid a{display:block; padding:12px; border-radius:12px; background:var(--ok); color:var(--deep); font-weight:700; text-decoration:none; font-size:13px}
+.hero{background-size:cover; background-position:center}
+.hero.has-img{background-color:#0A4D2A}
+.contact-row{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line); font-size:14px}
+.contact-row:last-child{border-bottom:0}
+.contact-row b{min-width:78px; color:var(--deep)}
+
+/* Premium WhatsApp card */
+.wa-card{text-align:center; padding:22px 18px}
+.wa-icon{width:66px; height:66px; margin:0 auto 10px; border-radius:50%; background:linear-gradient(135deg,#25D366,#128C7E); display:grid; place-items:center; box-shadow:0 8px 20px rgba(18,140,126,.35); border:3px solid #E9F9EF}
+.wa-icon svg{width:36px; height:36px}
+.wa-icon.sm{width:46px; height:46px; margin:0 auto 8px}
+.wa-icon.sm svg{width:24px; height:24px}
+.wa-title{font-weight:800; color:var(--deep); font-size:16px}
+.wa-sub{font-size:12.5px; color:var(--muted); margin:4px 0 14px}
+.wa-btn{background:linear-gradient(135deg,#25D366,#128C7E); box-shadow:0 6px 16px rgba(18,140,126,.3)}
+.succ-wa{display:block; margin-top:4px; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; font-weight:700; text-decoration:none; padding:12px; border-radius:13px; font-size:14px; box-shadow:0 6px 16px rgba(18,140,126,.28)}
+.wa-mini{margin-top:12px}
+
+.appno{font-size:20px; font-weight:800; color:var(--deep); background:var(--ok); border-radius:12px; padding:10px; margin:8px 0; word-break:break-all}
+
+/* Zoom lightbox */
+.zoom-ov{position:fixed; inset:0; background:rgba(0,0,0,.94); z-index:600; display:none; flex-direction:column; align-items:center; justify-content:center; padding:14px}
+.zoom-ov.on{display:flex}
+.zoom-stage{flex:1; display:flex; align-items:center; justify-content:center; width:100%; overflow:hidden}
+#zoomImg{max-width:94vw; max-height:74vh; object-fit:contain; border-radius:10px; background:#111; transition:transform .25s ease}
+.zoom-close{position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; font-size:17px; font-weight:800; cursor:pointer; z-index:2}
+.zoom-bar{display:flex; gap:10px; margin-top:10px}
+@media(min-width:768px){
+  #zoomImg{max-width:86vw; max-height:80vh; cursor:zoom-in}
+  #zoomImg.zoomed{transform:scale(1.75); cursor:zoom-out}
+}
+
+/* Desktop: bottom nav hidden, three-dot sidebar shown */
+@media(min-width:900px){
+  .tabbar{display:none}
+  .nav-toggle{display:inline-flex}
+  body{padding-bottom:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <span class="mark">U</span>
+      <span id="barOrg">Ummid Trust</span>
+    </div>
+    <div class="appbar-right">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+      <a class="admin-link" href="https://stmsadik.github.io/Ummid-Trust/admin.html" target="_top">Admin Login</a>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="screen on" id="scr-home">
+  <div class="hero" id="heroBox">
+    <div class="logo-c">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v6c0 4.5-3 7.5-7 8-4-.5-7-3.5-7-8V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+    </div>
+    <h1 id="orgTitle">Ummid Trust</h1>
+    <div class="sub" id="orgTag">Together for a Better Society</div>
+    <div class="tags">
+      <span class="tag">Islamic Welfare</span>
+      <span class="tag">Membership ID Card</span>
+      <span class="tag">QR Verification</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sec-head" style="margin-top:16px"><h2>Quick Actions</h2></div>
+    <div class="qa-grid">
+      <button class="qa-btn" type="button" data-go="register">
+        <div class="qa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-6 6-6s6 3 6 6"/><path d="M19 8v6M16 11h6"/></svg></div>
+        <div class="qa-txt"><b>Register Membership</b><span>Fill the form to apply</span></div>
+        <span class="qa-arrow">›</span>
+      </button>
+      <button class="qa-btn" type="button" data-go="verify">
+        <div class="qa-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v6c0 4.5-3 7.5-7 8-4-.5-7-3.5-7-8V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="qa-txt"><b>Verify Member</b><span>Check ID or scan QR code</span></div>
+        <span class="qa-arrow">›</span>
+      </button>
+      <button class="qa-btn" type="button" data-go="contact">
+        <div class="qa-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+        <div class="qa-txt"><b>Contact Us</b><span>Sansthan ki jaankari</span></div>
+        <span class="qa-arrow">›</span>
+      </button>
+      <button class="qa-btn" type="button" data-go="card">
+        <div class="qa-ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5 16c0-1.5 2-2.5 4-2.5s4 1 4 2.5M15 10h4M15 13h4"/></svg></div>
+        <div class="qa-txt"><b>Download ID Card</b><span>Use Membership ID &amp; DOB</span></div>
+        <span class="qa-arrow">›</span>
+      </button>
+    </div>
+
+    <div class="sec-head"><h2>Notices</h2></div>
+    <div id="homeNotices"><div class="card" style="text-align:center;color:var(--muted)">Loading...</div></div>
+
+    <div class="sec-head"><h2>Gallery</h2></div>
+    <div id="homeGallery"><div class="card" style="text-align:center;color:var(--muted)">Loading...</div></div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="screen" id="scr-register">
+  <div class="wrap">
+    <div class="sec-head"><h2>Membership Registration</h2><p>Your application will be reviewed by the Admin</p></div>
+
+    <div id="regForm">
+      <div class="card">
+        <div class="sub-head">Personal Information</div>
+        <div class="field"><label>Full Name (English) <b>*</b></label><input id="regName" placeholder="Name"></div>
+        <div class="field"><label>Father's Name <b>*</b></label><input id="regFather" placeholder="Father'sName"></div>
+        <div class="grid2">
+          <div class="field"><label>Date of Birth <b>*</b></label><input id="regDob" type="date"></div>
+          <div class="field">
+            <label>Gender <b>*</b></label>
+            <div class="radio-row">
+              <label class="opt"><input type="radio" name="regGender" value="Male" checked> Male</label>
+              <label class="opt"><input type="radio" name="regGender" value="Female"> Female</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sub-head">Contact Details</div>
+        <div class="field"><label>Mobile Number (10 digits) <b>*</b></label><input id="regMobile" inputmode="numeric" maxlength="10" placeholder="9XXXXXXXXX"></div>
+        <div class="field">
+          <label>Email Address <b>*</b></label>
+          <input id="regEmail" type="email" placeholder="you@example.com">
+          <span class="hint">Membership ID will be sent to this email after approval.</span>
+          <div id="otpRow" class="hidden">
+            <div class="otp-row">
+              <button class="btn ghost sm" id="btnSendOtp" type="button">Send OTP</button>
+              <input id="regOtp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP">
+              <button class="btn sm" id="btnVerifyOtp" type="button">Verify</button>
+            </div>
+            <div id="otpStatus" class="hint" style="margin-top:6px"></div>
+          </div>
+        </div>
+        <div class="field"><label>Complete Address <b>*</b></label><textarea id="regAddr" rows="3"></textarea></div>
+      </div>
+
+      <div class="card">
+        <div class="sub-head">Photo &amp; Plan</div>
+        <div class="field">
+          <label>Passport-size Photo <b>*</b></label>
+          <input id="regPhoto" type="file" accept="image/jpeg,image/png">
+          <div id="regPhotoWrap" class="photo-prev-wrap hidden">
+            <img id="regPhotoPrev" class="photo-prev" alt="">
+            <span class="hint">Photo ready. Choose another file to change it.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Monthly Subscription Plan <b>*</b></label>
+          <div class="plan-grid" id="regPlans"></div>
+          <span class="hint">Minimum ₹50 per month. You can pay the Admin manually.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="chk"><input type="checkbox" id="regTerms"><span>I confirm the information is true and I accept the terms of Ummid Trust.</span></label>
+        <input id="regWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+        <button class="btn gold" id="btnRegSubmit" type="button" style="margin-top:6px" disabled>Submit Application</button>
+        <div id="regMsg" class="msg err hidden"></div>
+      </div>
+    </div>
+
+    <div id="regDone" class="card hidden" style="text-align:center">
+      <div style="font-size:40px; margin-bottom:8px">✅</div>
+      <h3 style="color:var(--deep); font-size:18px; margin-bottom:6px">Application Submitted!</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin:0 0 10px">Your Application ID:</p>
+      <div id="regDoneId" style="font-size:20px; font-weight:800; color:var(--deep); background:var(--ok); border-radius:12px; padding:12px; word-break:break-all; margin-bottom:12px"></div>
+      <p style="font-size:13.5px; color:var(--muted)">The Admin has been notified by email. After approval, your <b>Membership ID</b> will be sent to your email.</p>
+      <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; justify-content:center">
+        <button class="btn sm" type="button" data-go="more">Track Application</button>
+        <button class="btn sm ghost" type="button" data-go="card">Download ID Card</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY -->
+<section class="screen" id="scr-verify">
+  <div class="wrap">
+    <div class="sec-head"><h2>Membership Verification</h2><p>Enter Membership ID or scan QR code</p></div>
+    <div class="card">
+      <div class="field">
+        <label>Membership ID (10 digits)</label>
+        <input id="vId" inputmode="numeric" maxlength="10" placeholder="0987654321" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:4px">
+        <button class="btn" id="vBtn" type="button" style="flex:1">Verify ID</button>
+        <button class="btn ghost" id="vScan" type="button" style="flex:1">Scan QR</button>
+        <label class="btn ghost" style="flex:1;cursor:pointer">Upload ID Card<input type="file" id="vUpload" accept="image/*" hidden></label>
+      </div>
+
+      <div id="scanBox" class="hidden" style="margin-top:12px">
+        <div class="scan-wrap">
+          <div class="scan-frame">
+            <video id="vid" playsinline muted autoplay></video>
+            <div class="scan-line"></div>
+          </div>
+          <div class="scan-label"><span class="scan-dot"></span> Membership ID Card Scanning</div>
+          <button class="btn sm ghost" id="scanStop" type="button" style="margin-top:10px">Stop Camera</button>
+        </div>
+      </div>
+
+      <div id="vRes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ID CARD -->
+<section class="screen" id="scr-card">
+  <div class="wrap">
+    <div class="sec-head"><h2>Download ID Card</h2><p>Enter Membership ID &amp; Date of Birth</p></div>
+    <div class="card">
+      <div class="field"><label>Membership ID (10 digits)</label><input id="cId" inputmode="numeric" maxlength="10" placeholder="0987654321" autocomplete="off"></div>
+      <div class="field"><label>Date of Birth</label><input id="cDob" type="date"></div>
+      <button class="btn gold" id="cBtn" type="button">Generate ID Card</button>
+      <div id="cRes"></div>
+      <p class="hint" style="margin-top:10px">Only approved (Active) members can download their ID Card. Your DOB must match our records.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="screen" id="scr-more">
+  <div class="wrap">
+    <div class="sec-head"><h2>More</h2></div>
+    <div class="card">
+      <div class="sub-head">Track Application</div>
+      <div class="field"><label>Application ID</label><input id="trId" placeholder="0987..." autocomplete="off"></div>
+      <div class="field"><label>Mobile Number</label><input id="trMobile" inputmode="numeric" maxlength="10" autocomplete="off"></div>
+      <button class="btn" id="trBtn" type="button">Check Status</button>
+      <div id="trRes"></div>
+    </div>
+    <div class="card">
+      <div class="sub-head">About Us</div>
+      <p style="font-size:13.5px; color:var(--muted); margin:0">
+        Ummid Trust (Umeed Khidmat Islamic Welfare Trust) is dedicated to Islamic education, social welfare, helping poor and needy families, and community brotherhood.
+      </p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="sub-head" style="justify-content:center">Contact</div>
+      <button class="btn" type="button" data-go="contact">Contact Page Kholein</button>
+    </div>
+    <div class="card" style="text-align:center">
+      <a class="btn ghost" href="https://stmsadik.github.io/Ummid-Trust/admin.html" target="_top">Admin / Member Login</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="screen" id="scr-contact">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="cOrg">Ummid Trust</h2><p>Sampark aur sansthan ki jaankari</p></div>
+    <div class="card">
+      <div class="sub-head">Hamare Baare Mein</div>
+      <p id="cAbout" style="font-size:14px; margin:0; white-space:pre-line"></p>
+    </div>
+    <div class="card">
+      <div class="sub-head">Sampark Jaankari</div>
+      <div id="cInfo"></div>
+    </div>
+    <div class="card wa-card">
+      <div class="wa-icon">
+        <svg viewBox="0 0 32 32"><path fill="#fff" d="M16.04 3.2c-7.1 0-12.86 5.76-12.86 12.86 0 2.27.6 4.48 1.72 6.43L3.2 28.8l6.5-1.7a12.83 12.83 0 0 0 6.34 1.65h.01c7.1 0 12.86-5.76 12.86-12.86S23.14 3.2 16.04 3.2zm0 23.4h-.01c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.86 1.01 1.03-3.76-.26-.42a10.66 10.66 0 0 1-1.63-5.68c0-5.9 4.8-10.7 10.71-10.7 2.86 0 5.55 1.12 7.57 3.14a10.63 10.63 0 0 1 3.13 7.57c0 5.9-4.8 10.7-10.7 10.7zm5.87-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.08 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
+      </div>
+      <div class="wa-title">Official WhatsApp Group</div>
+      <div class="wa-sub">Updates, notices aur announcements ke liye judaiye</div>
+      <a class="btn wa-btn" id="cWa" href="https://chat.whatsapp.com/GDf6vm0QsFvA6nlY42kkK8?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join WhatsApp Group</a>
+    </div>
+    <div class="card" style="text-align:center">
+      <button class="btn ghost" type="button" data-go="register">Membership ke liye Apply Karein</button>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar">
+  <button class="tb on" data-s="home" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home
+  </button>
+  <button class="tb" data-s="register" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-6 6-6s6 3 6 6"/><path d="M19 8v6M16 11h6"/></svg>Register
+  </button>
+  <button class="tb" data-s="verify" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v6c0 4.5-3 7.5-7 8-4-.5-7-3.5-7-8V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg>Verify
+  </button>
+  <button class="tb" data-s="card" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5 16c0-1.5 2-2.5 4-2.5s4 1 4 2.5M15 10h4M15 13h4"/></svg>ID Card
+  </button>
+  <button class="tb" data-s="more" type="button">
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More
+  </button>
+</nav>
+
+<!-- DESKTOP SIDEBAR -->
+<div class="side-back" id="sideBack"></div>
+<aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="side-head">
+    <b>Menu</b>
+    <button class="side-close" id="sideClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <button class="side-item" data-s="home" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span>
+  </button>
+  <button class="side-item" data-s="register" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-6 6-6s6 3 6 6"/><path d="M19 8v6M16 11h6"/></svg><span>Register</span>
+  </button>
+  <button class="side-item" data-s="verify" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v6c0 4.5-3 7.5-7 8-4-.5-7-3.5-7-8V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg><span>Verify</span>
+  </button>
+  <button class="side-item" data-s="card" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5 16c0-1.5 2-2.5 4-2.5s4 1 4 2.5M15 10h4M15 13h4"/></svg><span>ID Card</span>
+  </button>
+  <button class="side-item" data-s="more" type="button">
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>More</span>
+  </button>
+  <a class="side-item side-admin" href="https://stmsadik.github.io/Ummid-Trust/admin.html" target="_top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Admin Login</span>
+  </a>
+</aside>
+
+<div class="idcard-modal" id="idCardModal">
+  <div class="idcard-box">
+    <div class="card-frame-wrap"><iframe id="cardFrame" title="Membership ID Card"></iframe></div>
+    <p id="idCardStatus" style="margin:8px 0 0; font-size:12px; color:var(--muted)"></p>
+    <div style="display:flex; gap:10px; margin-top:12px; justify-content:center; flex-wrap:wrap">
+      <button class="btn gold sm" id="idCardDownload" type="button">Download PNG</button>
+      <button class="btn sm" id="idCardPrint" type="button">Print</button>
+      <button class="btn ghost sm" id="idCardClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="succ-ov" id="succOv">
+  <div class="succ-box">
+    <div class="succ-tick">✓</div>
+    <h3 id="succTitle">Application Submitted!</h3>
+    <p id="succText"></p>
+    <div class="wa-mini">
+      <div class="wa-icon sm">
+        <svg viewBox="0 0 32 32"><path fill="#fff" d="M16.04 3.2c-7.1 0-12.86 5.76-12.86 12.86 0 2.27.6 4.48 1.72 6.43L3.2 28.8l6.5-1.7a12.83 12.83 0 0 0 6.34 1.65h.01c7.1 0 12.86-5.76 12.86-12.86S23.14 3.2 16.04 3.2zm0 23.4h-.01c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.86 1.01 1.03-3.76-.26-.42a10.66 10.66 0 0 1-1.63-5.68c0-5.9 4.8-10.7 10.71-10.7 2.86 0 5.55 1.12 7.57 3.14a10.63 10.63 0 0 1 3.13 7.57c0 5.9-4.8 10.7-10.7 10.7zm5.87-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.08 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
+      </div>
+      <a class="succ-wa" id="succWa" href="https://chat.whatsapp.com/GDf6vm0QsFvA6nlY42kkK8?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join WhatsApp Group</a>
+    </div>
+    <button class="btn" id="succOk" type="button" style="margin-top:10px">OK</button>
+  </div>
+</div>
+
+<!-- ZOOM LIGHTBOX -->
+<div class="zoom-ov" id="zoomOv">
+  <button class="zoom-close" id="zoomClose" type="button" aria-label="Close">✕</button>
+  <div class="zoom-stage" id="zoomStage"><img id="zoomImg" alt=""></div>
+  <div class="zoom-bar">
+    <button class="btn sm ghost" id="zoomShare" type="button">Share</button>
+    <button class="btn sm ghost" id="zoomClose2" type="button">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const WA_DEFAULT = 'https://chat.whatsapp.com/GDf6vm0QsFvA6nlY42kkK8?s=cl&p=a&iam=2';
+const APP_URL = 'https://script.google.com/macros/s/AKfycbxe_j6qw6SSTw4srw_ArT8TTtEIipH0jlu9YK1dr2YbgGnQrGL-GXpHAwfEdNaDxZHK/exec';
+let SITE_WA = WA_DEFAULT;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DEFAULT_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#F9E498'/><stop offset='1' stop-color='#C9A227'/></linearGradient></defs><circle cx='32' cy='32' r='32' fill='url(#g)'/><circle cx='32' cy='25' r='10.5' fill='#0A4D2A'/><path d='M13 57c3-10.5 10.5-15.5 19-15.5S48 46.5 51 57' fill='#0A4D2A'/></svg>"
+);
+
+function toast(t, err) {
+  const el = $('toast');
+  el.textContent = t; el.className = 'toast on' + (err ? ' err' : '');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200);
+}
+
+/* ============================================================
+   FAST API LAYER — fetch + mem-cache + LS-cache + inflight-dedupe
+   ============================================================ */
+const __mem = new Map();       // { key: {data, ts} }
+const __inflight = new Map();  // { sig: Promise }
+
+const CACHE_TTL = {
+  site: 120000,       // 2 min fresh
+  settings: 120000,
+  me: 30000,
+  dashboard: 20000,
+  community: 20000,
+  users: 15000,
+  default: 0
+};
+const HARD_LS_TTL = 24 * 60 * 60 * 1000; // 24h hard expiry for stale LS cache
+
+function __ttl(key){ return CACHE_TTL[key] !== undefined ? CACHE_TTL[key] : CACHE_TTL.default; }
+
+function __lsGetStale(key){
+  try{
+    const raw = localStorage.getItem('ukt_c_' + key);
+    if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(!o) return null;
+    if(Date.now() - o.ts > HARD_LS_TTL) return null;
+    return o.data;
+  }catch(e){ return null; }
+}
+function __lsSet(key, data){
+  try{ localStorage.setItem('ukt_c_' + key, JSON.stringify({data:data, ts:Date.now()})); }catch(e){}
+}
+function __memGet(key){
+  const m = __mem.get(key);
+  if(m && Date.now() - m.ts < __ttl(key)) return m.data;
+  return null;
+}
+function __memSet(key, data){ __mem.set(key, {data:data, ts:Date.now()}); }
+
+async function __fetchApi(action, payload, opts){
+  payload = payload || {};
+  opts = opts || {};
+  const cacheKey = opts.cacheKey;
+  const force = !!opts.force;
+  const timeout = opts.timeout || 20000;
+
+  // 1) memory cache (fresh)
+  if(cacheKey && !force){
+    const m = __memGet(cacheKey);
+    if(m !== null) return m;
+  }
+
+  // 2) in-flight dedupe
+  const sig = action + '|' + JSON.stringify(payload);
+  if(__inflight.has(sig)) return __inflight.get(sig);
+
+  // 3) fetch
+  const p = (async () => {
+    const ctrl = ('AbortController' in window) ? new AbortController() : null;
+    const timer = setTimeout(() => { if(ctrl) ctrl.abort(); }, timeout);
+    try{
+      const res = await fetch(APP_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        cache: 'no-store',
+        headers: { 'Content-Type':'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, payload: payload }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      let json;
+      try{ json = JSON.parse(txt); }
+      catch(e){ throw new Error('Server se JSON response nahi aaya. Code.gs me doPost check karein.'); }
+      if(json && json.ok === false) throw new Error(json.error || 'Error');
+      const data = (json && json.data !== undefined) ? json.data : json;
+
+      if(cacheKey){
+        __memSet(cacheKey, data);
+        __lsSet(cacheKey, data);
+      }
+      return data;
+    } catch(e){
+      if(e && e.name === 'AbortError') throw new Error('Request timed out.');
+      throw e;
+    } finally {
+      clearTimeout(timer);
+      __inflight.delete(sig);
+    }
+  })();
+  __inflight.set(sig, p);
+  return p;
+}
+
+// Public helper
+function api(action, payload){ return __fetchApi(action, payload, {}); }
+function apiCached(action, payload, cacheKey){
+  // If memory has fresh → instant return
+  if(cacheKey){
+    const m = __memGet(cacheKey);
+    if(m !== null) return Promise.resolve(m);
+  }
+  return __fetchApi(action, payload, { cacheKey: cacheKey });
+}
+
+/* ---------- Sidebar (desktop) ---------- */
+function openSidebar(){ $('sidebar').classList.add('on'); $('sideBack').classList.add('on'); }
+function closeSidebar(){ $('sidebar').classList.remove('on'); $('sideBack').classList.remove('on'); }
+$('navToggle').addEventListener('click', openSidebar);
+$('sideClose').addEventListener('click', closeSidebar);
+$('sideBack').addEventListener('click', closeSidebar);
+document.querySelectorAll('.side-item[data-s]').forEach(b => b.addEventListener('click', () => { goScreen(b.dataset.s); closeSidebar(); }));
+
+/* ---------- Navigation ---------- */
+function goScreen(name) {
+  const verifyOn = $('scr-verify').classList.contains('on');
+  if (verifyOn || name === 'verify') clearVerify();
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + name));
+  document.querySelectorAll('.tb').forEach(b => b.classList.toggle('on', b.dataset.s === name));
+  document.querySelectorAll('.side-item[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === name));
+  closeSidebar();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Site content ---------- */
+let SITE_PLANS = ['50','100','150'];
+
+function applySiteData(d) {
+  d = d || {};
+  const s = d.site || {};
+  if (s.OrgNameEn) {
+    $('orgTitle').textContent = s.OrgNameEn;
+    $('barOrg').textContent = s.OrgNameEn;
+    document.title = s.OrgNameEn + ' | Umeed Khidmat Islamic Welfare Trust';
+  }
+  if (s.TaglineEn) $('orgTag').textContent = s.TaglineEn;
+
+  SITE_PLANS = (d.subscriptionOptions && d.subscriptionOptions.length) ? d.subscriptionOptions.map(String) : ['50','100','150'];
+  renderPlans();
+
+  $('homeNotices').innerHTML = (d.notices || []).length
+    ? d.notices.map(n => `<div class="notice"><b>${esc(n.title)}<\/b> <small>· ${esc(n.date)}<\/small><p>${esc(n.body)}<\/p><\/div>`).join('')
+    : '<div class="card" style="text-align:center;color:var(--muted)">No notices yet.<\/div>';
+
+  renderGalleryPosts(d.gallery || []);
+
+  SITE_WA = s.WhatsAppGroup || WA_DEFAULT;
+  if (s.HeaderBg) {
+    $('heroBox').style.backgroundImage = `linear-gradient(135deg, rgba(4,38,20,.55), rgba(10,77,42,.45)), url('${s.HeaderBg}')`;
+    $('heroBox').classList.add('has-img');
+  }
+  renderContact(s);
+}
+
+async function loadSite() {
+  // 1) Show cached instantly (stale-while-revalidate)
+  const stale = __lsGetStale('site');
+  if (stale) applySiteData(stale);
+
+  // 2) Fetch fresh (or from mem-cache if fresh within TTL)
+  try {
+    const fresh = await apiCached('site', {}, 'site');
+    applySiteData(fresh);
+  } catch (e) {
+    if (!stale) {
+      $('homeNotices').innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">' + esc(e.message) + '<\/div>';
+    }
+  }
+}
+
+function renderPlans() {
+  $('regPlans').innerHTML = SITE_PLANS.map((p, i) => `
+    <label class="plan-opt">
+      <input type="radio" name="regPlan" value="${esc(p)}" ${i === 0 ? 'checked' : ''}>
+      <div class="amt">₹${esc(p)}<\/div>
+      <div class="per">/ month<\/div>
+    <\/label>`).join('');
+}
+
+/* ---------- Registration ---------- */
+let regPhotoData = '', regEmailProof = '', regProofEmail = '', otpTimer = null;
+
+$('regPhoto').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (!['image/jpeg', 'image/png'].includes(f.type)) { e.target.value = ''; return toast('JPG ya PNG photo chahiye', true); }
+  if (f.size > 8 * 1024 * 1024) { e.target.value = ''; return toast('Photo 8 MB se kam honi chahiye', true); }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width = 450; cv.height = 600;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 450, 600);
+      const s = Math.max(450 / img.width, 600 / img.height);
+      const w = img.width * s, h = img.height * s;
+      ctx.drawImage(img, (450 - w) / 2, (600 - h) / 2, w, h);
+      regPhotoData = cv.toDataURL('image/jpeg', 0.85);
+      $('regPhotoPrev').src = regPhotoData;
+      $('regPhotoWrap').classList.remove('hidden');
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+
+$('regEmail').addEventListener('input', () => {
+  const e = $('regEmail').value.trim().toLowerCase();
+  $('otpRow').classList.toggle('hidden', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+  if (regProofEmail !== e) { regEmailProof = ''; $('otpStatus').textContent = ''; }
+});
+
+$('btnSendOtp').addEventListener('click', async () => {
+  const email = $('regEmail').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('Pehle valid email likhein', true);
+  $('btnSendOtp').disabled = true;
+  try {
+    const r = await api('regOtpSend', { email });
+    $('otpStatus').textContent = 'OTP aapke email par bhej diya gaya hai (5 minute ke liye valid).';
+    let left = (r && r.resendAfter) || 90;
+    clearInterval(otpTimer);
+    otpTimer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(otpTimer);
+        $('btnSendOtp').disabled = false; $('btnSendOtp').textContent = 'Send OTP';
+      } else {
+        $('btnSendOtp').textContent = 'Resend (' + left + 's)';
+      }
+    }, 1000);
+  } catch (e) {
+    toast(e.message, true);
+    $('btnSendOtp').disabled = false;
+  }
+});
+
+$('btnVerifyOtp').addEventListener('click', async () => {
+  const email = $('regEmail').value.trim().toLowerCase();
+  const otp = $('regOtp').value.trim();
+  if (!otp) return toast('OTP likhein', true);
+  try {
+    const r = await api('regOtpVerify', { email, otp });
+    regEmailProof = r.proof; regProofEmail = email;
+    $('otpStatus').textContent = '✓ Email verify ho gaya.';
+    $('otpStatus').style.color = 'var(--deep)';
+    toast('Email verified');
+  } catch (e) { toast(e.message, true); }
+});
+
+$('btnRegSubmit').addEventListener('click', async () => {
+  $('regMsg').classList.add('hidden');
+  const nameEn = $('regName').value.trim();
+  const fatherEn = $('regFather').value.trim();
+  const dob = $('regDob').value;
+  const gender = (document.querySelector('input[name=regGender]:checked') || {}).value || 'Male';
+  const mobile = $('regMobile').value.trim();
+  const email = $('regEmail').value.trim().toLowerCase();
+  const address = $('regAddr').value.trim();
+  const plan = (document.querySelector('input[name=regPlan]:checked') || {}).value || '';
+
+  const fail = (msg) => {
+    $('regMsg').textContent = msg;
+    $('regMsg').classList.remove('hidden');
+  };
+
+  if (!nameEn) return fail('Full name likhein');
+  if (!fatherEn) return fail("Father's name likhein");
+  if (!dob) return fail('Date of birth chunein');
+  if (!/^[6-9]\d{9}$/.test(mobile)) return fail('Valid 10-digit mobile number likhein');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Valid email likhein');
+  if (!regEmailProof || regProofEmail !== email) return fail('Pehle email OTP se verify karein');
+  if (address.length < 5) return fail('Complete address likhein');
+  if (!regPhotoData) return fail('Photo upload karein');
+  if (!plan || Number(plan) < 50) return fail('Plan chunein');
+  if (!$('regTerms').checked) return fail('Terms accept karein');
+
+  $('btnRegSubmit').disabled = true;
+  $('btnRegSubmit').textContent = 'Submitting...';
+  try {
+    const r = await api('register', {
+      nameEn, nameHi: nameEn, fatherEn, fatherHi: fatherEn,
+      dob, gender, mobile, email, emailProof: regEmailProof, address,
+      photo: regPhotoData, plan, termsAccepted: true, website: $('regWebsite').value
+    });
+    $('regDoneId').textContent = r.applicationId;
+    $('trId').value = r.applicationId;
+    $('trMobile').value = mobile;
+    $('regForm').classList.add('hidden');
+    $('regDone').classList.remove('hidden');
+    showSuccess(nameEn, r.applicationId);
+    window.scrollTo(0, 0);
+  } catch (e) {
+    fail(e.message);
+    $('btnRegSubmit').disabled = false;
+    $('btnRegSubmit').textContent = 'Submit Application';
+  }
+});
+
+['regMobile','trMobile','vId','cId'].forEach(id => {
+  $(id).addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, ''));
+});
+
+$('regTerms').addEventListener('change', e => { $('btnRegSubmit').disabled = !e.target.checked; });
+
+/* ---------- Success popup ---------- */
+function showSuccess(name, appId) {
+  $('succText').innerHTML = `<b>Assalamu Alaikum ${esc(name)},<\/b><br>Your application has been successfully submitted.<br>Your application number is <b>${esc(appId)}<\/b>.<br>Please check your email inbox after approval.`;
+  $('succWa').href = SITE_WA;
+  $('succOv').classList.add('on');
+}
+$('succOk').addEventListener('click', () => $('succOv').classList.remove('on'));
+
+/* ---------- Track ---------- */
+$('trBtn').addEventListener('click', async () => {
+  const id = $('trId').value.trim();
+  const mobile = $('trMobile').value.trim();
+  if (!id || !mobile) return toast('Application ID aur mobile likhein', true);
+  $('trRes').innerHTML = '<div class="msg warn">Checking...<\/div>';
+  try {
+    const r = await api('track', { applicationId: id, mobile });
+    const cls = r.status === 'Approved' ? 'ok' : (r.status === 'Rejected' ? 'err' : 'warn');
+    const txt = { Pending: 'Under review (Pending)', Approved: 'Approved ✓', Rejected: 'Rejected' }[r.status] || r.status;
+    $('trRes').innerHTML = `<div class="msg ${cls}">
+      <b>${esc(r.nameEn)}<\/b> · ${esc(r.applicationId)}<br>
+      Status: <b>${esc(txt)}<\/b><br>
+      <small>Applied on: ${esc(r.appliedOn || '')}<\/small>
+      ${r.membershipId ? `<br>Membership ID: <b>${esc(r.membershipId)}<\/b>` : ''}
+    <\/div>`;
+  } catch (e) {
+    $('trRes').innerHTML = `<div class="msg err">${esc(e.message)}<\/div>`;
+  }
+});
+
+/* ============================================================
+   VERIFY
+   ============================================================ */
+let verifySeq = 0;
+
+function clearVerify() {
+  verifySeq++;
+  stopScan();
+  const idEl = $('vId'), resEl = $('vRes');
+  if (idEl) idEl.value = '';
+  if (resEl) resEl.innerHTML = '';
+}
+
+$('vRes').addEventListener('click', e => {
+  if (e.target && e.target.closest && e.target.closest('.v-close')) clearVerify();
+});
+
+const closeBtnHtml = '<div style="margin-top:12px"><button class="btn ghost sm v-close" type="button">Close</button></div>';
+const V_TICK = '<svg class="vtick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1D9BF0"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function maskMobile(m) {
+  const d = String(m || '').replace(/\D/g, '');
+  if (!d) return '—';
+  if (d.length <= 4) return d;
+  return '••••••' + d.slice(-4);
+}
+function dobYear(d) {
+  const s = String(d || '');
+  const m = /(19|20)\d{2}/.exec(s);
+  return m ? m[0] : (s ? s : '—');
+}
+
+async function verifyNow(qrData) {
+  const seq = ++verifySeq;
+  const id = $('vId').value.trim();
+  if (!qrData && !/^\d{10}$/.test(id)) {
+    $('vRes').innerHTML = '<div class="msg err">Valid 10-digit Membership ID likhein</div>';
+    return;
+  }
+  $('vRes').innerHTML = '<div class="msg warn">Checking records...<\/div>';
+  try {
+    const r = await __fetchApi('verifyFull', { membershipId: id, qrData: qrData || '' }, { timeout: 15000 });
+    if (seq !== verifySeq) return;
+    if (!r.found || !r.genuine) {
+      $('vRes').innerHTML = `<div class="verify-card-result fake">
+        <div style="font-size:18px;font-weight:800">FAKE / INVALID<\/div>
+        <p style="margin:6px 0 0;font-size:13px">${esc(r.message || 'Record not found')}<\/p>${closeBtnHtml}<\/div>`;
+      return;
+    }
+    $('vRes').innerHTML = `<div class="verify-card-result genuine">
+      ${r.photoUrl ? `<img class="avatar" src="${esc(r.photoUrl)}" alt="">` : ''}
+      <div class="vname">${esc(r.nameEn)}${V_TICK}<\/div>
+      <div class="vverified">Verified ✓<\/div>
+      <div class="vrow"><span>Membership ID<\/span><b>${esc(r.membershipId)}<\/b><\/div>
+      <div class="vrow"><span>Father's Name<\/span><b>${esc(r.fatherEn || '—')}<\/b><\/div>
+      <div class="vrow"><span>Date of Birth<\/span><b>${esc(dobYear(r.dob))}<\/b><\/div>
+      <div class="vrow"><span>Mobile<\/span><b>${esc(maskMobile(r.mobile))}<\/b><\/div>
+      <div class="vrow"><span>Status<\/span><b>${esc(r.status)}<\/b><\/div>
+      <div class="vbottom">
+        <div class="vbadge">✓ GENUINE MEMBER<\/div>
+      </div>
+      ${closeBtnHtml}
+    <\/div>`;
+  } catch (e) {
+    if (seq !== verifySeq) return;
+    $('vRes').innerHTML = `<div class="msg err">${esc(e.message)}<\/div>`;
+  }
+}
+$('vBtn').addEventListener('click', () => verifyNow(''));
+
+/* ============================================================
+   QR SCANNER
+   - Click => turant camera permission popup (direct getUserMedia)
+   - Rear camera (facingMode environment) prefer
+   - Khulte hi auto-detect; koi photo click nahin
+   - Native BarcodeDetector + jsQR fallback
+   ============================================================ */
+let stream = null, scanning = false, scanTimer = null, nativeDetector = null;
+const qrCanvas = document.createElement('canvas');
+
+function loadScriptOnce(url, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    let done = false;
+    const timer = setTimeout(() => {
+      if (!done) { done = true; try { s.remove(); } catch (e) {} reject(new Error('timeout')); }
+    }, timeoutMs || 8000);
+    s.src = url;
+    s.async = true;
+    s.onload = () => { if (!done) { done = true; clearTimeout(timer); resolve(); } };
+    s.onerror = () => { if (!done) { done = true; clearTimeout(timer); try { s.remove(); } catch (e) {} reject(new Error('load fail')); } };
+    document.head.appendChild(s);
+  });
+}
+
+let jsqrPromise = null;
+function ensureJsQR() {
+  if (window.jsQR) return Promise.resolve();
+  if (jsqrPromise) return jsqrPromise;
+  jsqrPromise = (async () => {
+    const urls = [
+      'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+      'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js',
+      'https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js'
+    ];
+    for (const u of urls) {
+      if (window.jsQR) return;
+      try {
+        await loadScriptOnce(u, 7000);
+        if (window.jsQR) return;
+      } catch (e) {}
+    }
+    throw new Error('QR scanner load nahin hua. Internet check karein.');
+  })();
+  jsqrPromise.catch(() => { jsqrPromise = null; });
+  return jsqrPromise;
+}
+
+let scannerPromise = null;
+async function ensureScanner() {
+  if (nativeDetector) return 'native';
+  if (window.jsQR) return 'jsqr';
+  if (!scannerPromise) {
+    scannerPromise = (async () => {
+      if ('BarcodeDetector' in window) {
+        try {
+          const fmts = await window.BarcodeDetector.getSupportedFormats();
+          if (Array.isArray(fmts) && fmts.includes('qr_code')) {
+            nativeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+            return 'native';
+          }
+        } catch (e) {}
+      }
+      await ensureJsQR();
+      return 'jsqr';
+    })();
+    scannerPromise.catch(() => { scannerPromise = null; });
+  }
+  return scannerPromise;
+}
+
+function stopScan() {
+  scanning = false;
+  if (scanTimer) { clearTimeout(scanTimer); scanTimer = null; }
+  if (stream) {
+    try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  }
+  stream = null;
+  const v = $('vid');
+  if (v) {
+    try { v.pause(); } catch (e) {}
+    try { v.srcObject = null; } catch (e) {}
+  }
+  const sb = $('scanBox');
+  if (sb) sb.classList.add('hidden');
+}
+$('scanStop').addEventListener('click', stopScan);
+
+function decodeImageSource(src, maxW) {
+  try {
+    const sw = src.videoWidth || src.naturalWidth || src.width || 0;
+    const sh = src.videoHeight || src.naturalHeight || src.height || 0;
+    if (!sw || !sh || !window.jsQR) return null;
+    const sc = Math.min(1, maxW / sw);
+    const w = Math.max(1, Math.round(sw * sc));
+    const h = Math.max(1, Math.round(sh * sc));
+    qrCanvas.width = w; qrCanvas.height = h;
+    const g = qrCanvas.getContext('2d', { willReadFrequently: true });
+    g.drawImage(src, 0, 0, w, h);
+    const img = g.getImageData(0, 0, w, h);
+    const q = window.jsQR(img.data, w, h, { inversionAttempts: 'attemptBoth' });
+    return q && q.data ? q.data : null;
+  } catch (e) { return null; }
+}
+
+function decodeVideoFrame(v) {
+  let d = decodeImageSource(v, 800);
+  if (!d) d = decodeImageSource(v, 560);
+  if (!d) d = decodeImageSource(v, 420);
+  return d;
+}
+
+function extractMembershipId(data) {
+  if (!data) return '';
+  const s = String(data);
+  let m = /ID\s*[:=]\s*(\d{10})/i.exec(s);
+  if (m) return m[1];
+  m = /(?:^|\D)(\d{10})(?!\d)/.exec(s);
+  if (m) return m[1];
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      const u = new URL(s);
+      for (const val of u.searchParams.values()) {
+        const mm = /(\d{10})/.exec(val || '');
+        if (mm) return mm[1];
+      }
+    } catch (e) {}
+  }
+  return '';
+}
+
+function onQrDecoded(data) {
+  const id = extractMembershipId(data);
+  if (id) $('vId').value = id;
+  verifyNow(data);
+}
+
+async function openCameraStream() {
+  const tries = [
+    { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+    { video: { facingMode: 'environment' }, audio: false },
+    { video: { facingMode: { ideal: 'environment' } }, audio: false },
+    { video: true, audio: false }
+  ];
+  let lastErr = null;
+  for (const c of tries) {
+    try { return await navigator.mediaDevices.getUserMedia(c); }
+    catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('Camera error');
+}
+
+$('vScan').addEventListener('click', async () => {
+  if (scanning) { stopScan(); return; }
+
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+    return toast('Camera available nahin. ID Card upload karein.', true);
+  }
+
+  const btn = $('vScan');
+  btn.disabled = true;
+
+  let ms = null;
+  try {
+    ms = await openCameraStream();
+  } catch (e) {
+    btn.disabled = false;
+    let msg = 'Camera permission nahin mili. Browser settings me Camera allow karein.';
+    if (e && (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError')) {
+      msg = 'Camera permission deni hogi. Address bar ke lock icon -> Permissions -> Camera -> Allow karein.';
+    } else if (e && e.name === 'NotFoundError') {
+      msg = 'Is device par camera nahin mila. Upload ID Card use karein.';
+    } else if (e && (e.name === 'NotReadableError' || e.name === 'TrackStartError')) {
+      msg = 'Camera kisi aur app me busy hai. Use band karke dobara try karein.';
+    }
+    return toast(msg, true);
+  }
+  btn.disabled = false;
+
+  stream = ms;
+  const v = $('vid');
+  v.setAttribute('playsinline', '');
+  v.setAttribute('autoplay', '');
+  v.muted = true;
+  v.srcObject = stream;
+  try { await v.play(); } catch (e) {}
+
+  $('scanBox').classList.remove('hidden');
+  scanning = true;
+
+  ensureScanner().catch(() => {});
+
+  let nativeErrors = 0;
+  const loop = async () => {
+    if (!scanning) return;
+    let data = null;
+
+    if (nativeDetector) {
+      try {
+        const codes = await nativeDetector.detect(v);
+        nativeErrors = 0;
+        if (codes && codes.length) {
+          for (const c of codes) {
+            if (c && c.rawValue) { data = c.rawValue; break; }
+          }
+        }
+      } catch (e) { nativeErrors++; }
+      if (!data && nativeErrors >= 3 && window.jsQR && v.readyState >= 2 && v.videoWidth) {
+        data = decodeVideoFrame(v);
+      }
+    } else if (window.jsQR && v.readyState >= 2 && v.videoWidth) {
+      data = decodeVideoFrame(v);
+    }
+
+    if (!scanning) return;
+    if (data) { stopScan(); onQrDecoded(data); return; }
+    scanTimer = setTimeout(loop, nativeDetector ? 110 : 70);
+  };
+  loop();
+});
+
+/* Upload se QR decode — native detector pehle, phir jsQR multi-scale */
+function loadImageEl(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Photo nahin khuli'));
+    img.src = url;
+  });
+}
+
+async function handleImageFile(f) {
+  $('vRes').innerHTML = '<div class="msg warn">QR dhoondha ja raha hai...<\/div>';
+  let data = null;
+  try {
+    try { await ensureScanner(); } catch (e) {}
+
+    if (nativeDetector) {
+      try {
+        const codes = await nativeDetector.detect(f);
+        if (codes && codes.length) {
+          for (const c of codes) {
+            if (c && c.rawValue) { data = c.rawValue; break; }
+          }
+        }
+      } catch (e) {}
+      if (!data && 'createImageBitmap' in window) {
+        try {
+          const bmp = await createImageBitmap(f);
+          const codes = await nativeDetector.detect(bmp);
+          if (codes && codes.length && codes[0].rawValue) data = codes[0].rawValue;
+        } catch (e) {}
+      }
+    }
+
+    if (!data) {
+      await ensureJsQR();
+      const url = URL.createObjectURL(f);
+      try {
+        const img = await loadImageEl(url);
+        const scales = [1600, 1200, 2000, 900, 700, 2400, 520];
+        for (const s of scales) {
+          data = decodeImageSource(img, s);
+          if (data) break;
+        }
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    if (data) { onQrDecoded(data); return; }
+
+    $('vRes').innerHTML = `<div class="msg err">QR nahin mila. ID card ki saaf photo bhejein ya Membership ID type karke Verify ID dabayein.${closeBtnHtml}<\/div>`;
+  } catch (e) {
+    $('vRes').innerHTML = `<div class="msg err">${esc(e.message)}${closeBtnHtml}<\/div>`;
+  }
+}
+
+$('vUpload').addEventListener('change', e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) handleImageFile(f);
+});
+
+/* ---------- ID Card (idcard_template iframe) ---------- */
+let frameReady = null, lastCard = null, pendingAction = 'download';
+
+window.addEventListener('message', e => {
+  const frame = $('cardFrame');
+  if (!frame || e.source !== frame.contentWindow || !e.data) return;
+  if (e.data.type === 'ready' && frameReady) { const r = frameReady; frameReady = null; r(); }
+  if (e.data.type === 'png') {
+    if (pendingAction === 'print') {
+      const w = window.open('', '_blank');
+      if (!w) return toast('Print ke liye popup allow karein', true);
+      w.document.write(`<html><head><title>Print ID Card<\/title><style>body{margin:0;text-align:center}img{width:100%;max-width:1040px}<\/style><\/head><body><img src="${e.data.dataUrl}" onload="window.print()"/><\/body><\/html>`);
+      w.document.close();
+    } else {
+      const a = document.createElement('a');
+      a.download = 'Membership_ID_' + (lastCard ? lastCard.membershipId : 'card') + '.png';
+      a.href = e.data.dataUrl; document.body.appendChild(a); a.click(); a.remove();
+    }
+    $('idCardStatus').textContent = '';
+  }
+  if (e.data.type === 'pngError') {
+    $('idCardStatus').textContent = '';
+    toast('PNG nahin ban paaya: ' + (e.data.message || ''), true);
+  }
+});
+
+let cardTemplate = '';
+async function showCard(membershipId, dob) {
+  $('idCardModal').classList.add('on');
+  $('idCardStatus').textContent = 'Card load ho raha hai...';
+  try {
+    const [d, tpl] = await Promise.all([
+      __fetchApi('getCardData', { membershipId, dob }, { timeout: 15000 }),
+      cardTemplate ? Promise.resolve(cardTemplate) : __fetchApi('getPublicIdCardTemplate', {}, { timeout: 20000 }).catch(() => '')
+    ]);
+    lastCard = d;
+    if (!cardTemplate && tpl) cardTemplate = tpl;
+    const ready = new Promise(res => frameReady = res);
+    $('cardFrame').srcdoc = cardTemplate;
+    await Promise.race([ready, new Promise((_, rej) => setTimeout(() => rej(new Error('Card template load nahin hua')), 12000))]);
+    $('cardFrame').contentWindow.postMessage({ type: 'render', payload: d }, '*');
+    $('idCardStatus').textContent = '';
+  } catch (e) {
+    $('idCardModal').classList.remove('on');
+    $('idCardStatus').textContent = '';
+    toast(e.message, true);
+  }
+}
+
+function requestPng(action) {
+  if (!lastCard) return toast('Card load nahin hua', true);
+  pendingAction = action;
+  $('idCardStatus').textContent = 'PNG ban raha hai...';
+  $('cardFrame').contentWindow.postMessage({ type: 'png', action }, '*');
+}
+$('idCardDownload').addEventListener('click', () => requestPng('download'));
+$('idCardPrint').addEventListener('click', () => requestPng('print'));
+$('idCardClose').addEventListener('click', () => { $('idCardModal').classList.remove('on'); $('cardFrame').srcdoc = ''; });
+
+$('cBtn').addEventListener('click', () => {
+  const id = $('cId').value.trim(), dob = $('cDob').value;
+  if (!/^\d{10}$/.test(id)) return toast('10-digit Membership ID likhein', true);
+  if (!dob) return toast('Date of Birth chunein', true);
+  showCard(id, dob);
+});
+
+/* ---------- Bottom nav + quick actions ---------- */
+document.querySelectorAll('.tb').forEach(b => b.addEventListener('click', () => goScreen(b.dataset.s)));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => goScreen(b.dataset.go)));
+
+/* ---------- Gallery posts ---------- */
+function postAvatar(g) {
+  return g.postedByPhoto || g.postedByPic || g.avatar || g.authorPhoto || g.profilePic || g.photo || DEFAULT_AVATAR;
+}
+
+function renderGalleryPosts(list) {
+  const box = $('homeGallery');
+  if (!list.length) { box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">Abhi koi post nahin.<\/div>'; return; }
+  box.innerHTML = list.map(g => `
+    <article class="post">
+      <div class="post-head">
+        <img class="pav" src="${esc(postAvatar(g))}" alt="" loading="lazy">
+        <div>
+          <div class="pname">${esc(g.postedBy || 'Ummid Trust')} <svg class="verified-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1D9BF0"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><\/svg><\/div>
+          <div class="pdate">${esc(g.date)}<\/div>
+        <\/div>
+      <\/div>
+      <img class="post-img" loading="lazy" src="${esc(g.url)}" alt="" data-title="${esc(g.title)}" data-text="${esc(g.description || '')}" data-url="${esc(g.url)}">
+      <div class="post-body"><b>${esc(g.title)}<\/b>${g.description ? `<p>${esc(g.description)}<\/p>` : ''}<\/div>
+      <div class="post-foot"><button class="share-btn" type="button" data-title="${esc(g.title)}" data-text="${esc(g.description || '')}" data-url="${esc(g.url)}">Share<\/button><\/div>
+    <\/article>`).join('');
+  box.querySelectorAll('.share-btn').forEach(b => b.addEventListener('click', () =>
+    shareItem(b.dataset.title, b.dataset.url, b.dataset.text)));
+  box.querySelectorAll('.post-img').forEach(img => img.addEventListener('click', () =>
+    openZoom({ title: img.dataset.title, url: img.dataset.url, description: img.dataset.text })));
+}
+
+function shareItem(title, url, text) {
+  const msg = (title ? title + ' - ' : '') + (text ? text + ' ' : '') + url;
+  if (navigator.share) {
+    navigator.share({ title: title || 'Ummid Trust', text: (text || title || ''), url: url }).catch(() => {});
+    return;
+  }
+  openShareSheet(msg, url);
+}
+
+function openShareSheet(msg, url) {
+  let ov = $('shareOv');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'shareOv'; ov.className = 'succ-ov'; document.body.appendChild(ov); }
+  const enc = encodeURIComponent(msg), eu = encodeURIComponent(url);
+  ov.innerHTML = `<div class="succ-box"><h3>Share karein<\/h3>
+    <div class="share-grid">
+      <a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener">WhatsApp<\/a>
+      <a href="https://t.me/share/url?url=${eu}&text=${enc}" target="_blank" rel="noopener">Telegram<\/a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${eu}" target="_blank" rel="noopener">Facebook<\/a>
+      <a href="https://twitter.com/intent/tweet?text=${enc}" target="_blank" rel="noopener">X<\/a>
+    <\/div>
+    <button class="btn ghost" id="shareClose" type="button">Close<\/button><\/div>`;
+  ov.classList.add('on');
+  $('shareClose').addEventListener('click', () => ov.classList.remove('on'));
+}
+
+/* ---------- Gallery zoom lightbox ---------- */
+let zoomData = null;
+function openZoom(g) {
+  zoomData = g;
+  const img = $('zoomImg');
+  img.src = g.url;
+  img.classList.remove('zoomed');
+  $('zoomOv').classList.add('on');
+}
+function closeZoom() {
+  $('zoomOv').classList.remove('on');
+  $('zoomImg').classList.remove('zoomed');
+  $('zoomImg').removeAttribute('src');
+  zoomData = null;
+}
+$('zoomClose').addEventListener('click', closeZoom);
+$('zoomClose2').addEventListener('click', closeZoom);
+$('zoomOv').addEventListener('click', e => {
+  if (e.target === $('zoomOv') || e.target === $('zoomStage')) closeZoom();
+});
+$('zoomImg').addEventListener('click', e => {
+  e.stopPropagation();
+  if (window.matchMedia('(min-width: 768px)').matches) {
+    $('zoomImg').classList.toggle('zoomed');
+  } else {
+    closeZoom();
+  }
+});
+$('zoomShare').addEventListener('click', () => {
+  if (zoomData) shareItem(zoomData.title, zoomData.url, zoomData.description || '');
+});
+
+/* ---------- Contact page ---------- */
+function renderContact(s) {
+  $('cOrg').textContent = s.OrgNameEn || 'Ummid Trust';
+  $('cAbout').textContent = s.AboutUs || 'Ummid Trust (Umeed Khidmat Islamic Welfare Trust) is dedicated to Islamic education, social welfare, helping poor and needy families, and community brotherhood.';
+  const rows = [];
+  if (s.Phone) rows.push(`<div class="contact-row"><b>Phone<\/b><a href="tel:${esc(s.Phone)}">${esc(s.Phone)}<\/a><\/div>`);
+  if (s.Email) rows.push(`<div class="contact-row"><b>Email<\/b><a href="mailto:${esc(s.Email)}">${esc(s.Email)}<\/a><\/div>`);
+  if (s.Address) rows.push(`<div class="contact-row"><b>Address<\/b><span>${esc(s.Address)}<\/span><\/div>`);
+  $('cInfo').innerHTML = rows.length ? rows.join('') : '<p style="margin:0">Sampark ki jaankari jald hi add hogi.<\/p>';
+  $('cWa').href = SITE_WA;
+}
+
+/* ---------- Boot ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  $('vId').value = '';
+  $('vRes').innerHTML = '';
+  loadSite();
+  const qv = new URLSearchParams(location.search).get('verify');
+  if (/^\d{10}$/.test(qv || '')) {
+    goScreen('verify');
+    $('vId').value = qv;
+    verifyNow('');
+  }
+});
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (!/[?&]verify=/.test(location.search)) {
+      $('vId').value = '';
+      $('vRes').innerHTML = '';
+    }
+  }, 250);
+});
+
+window.addEventListener('pageshow', e => {
+  if (e.persisted) clearVerify();
+});
+</script>
+</body>
+</html>
